@@ -1,0 +1,129 @@
+/* Layout follows verified native track sections, not generic SoundCloud buttons. */
+html[data-refract-track]{--rt-a:var(--refract-track-accent,var(--si-accent,#b9ff70));--rt-readable:color-mix(in srgb,var(--rt-a) 64%,#eef4ef);--rt-edge:#ffffff26}
+html[data-refract-track] :is([data-refract-track-page],[data-rf-track-shell]){background:transparent!important}
+html[data-refract-track] [data-refract-track-page] > :is(.l-main,.l-content,.l-container,.l-fluid-fixed){background:transparent!important}
+html[data-refract-track] [data-refract-hero]{
+ box-sizing:border-box;border-radius:19px!important;border:1px solid var(--rt-edge)!important;
+ background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--rt-a) 17%,#1b2123c9),transparent 74%),
+ linear-gradient(135deg,#151a1cdd,#20292bad)!important;
+ box-shadow:0 11px 35px #0004!important;color:#f5f7f4!important;
+}
+html[data-refract-track] [data-refract-hero="classic"]{
+ --rt-pad:clamp(16px,2.7vw,34px);--rt-art:clamp(178px,24vw,292px);--rt-gap:clamp(13px,3vw,36px);
+ height:clamp(296px,32vw,370px);margin-bottom:14px;
+}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__foreground{padding:var(--rt-pad) calc(var(--rt-art) + var(--rt-gap) + var(--rt-pad)) var(--rt-pad) var(--rt-pad)!important}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__artwork{width:var(--rt-art)!important;height:var(--rt-art)!important;top:var(--rt-pad);right:var(--rt-pad);border-radius:14px;overflow:clip}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__artwork > :is(.sc-artwork,.image){width:100%!important;height:100%!important}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__info{right:calc(var(--rt-art) + var(--rt-gap) + var(--rt-pad));top:calc(var(--rt-pad) + 76px)}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__playerArea{right:calc(var(--rt-art) + var(--rt-gap) + var(--rt-pad));left:var(--rt-pad);bottom:var(--rt-pad)}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__waveform{margin-bottom:7px}
+html[data-refract-track] [data-refract-hero] :is(h1,.soundTitle__title,.soundTitle__title span){
+ font-size:clamp(24px,3vw,46px)!important;font-weight:730!important;line-height:1.12!important;letter-spacing:-.045em;color:#f5f7f4!important
+}
+html[data-refract-track] [data-refract-hero] :is(.soundTitle__username,.soundTitle__username a,.fullHero__uploadTime,time){color:#c3ccca!important}
+html[data-refract-track] [data-refract-hero="modern"]{margin-block:4px 14px}
+html[data-refract-track] [data-refract-hero="modern"] :is([role="slider"][aria-valuemax] > svg [clip-path$="-played)"] [fill],[role="slider"][aria-valuemax] > svg [clip-path$="-played)"][fill]){
+ fill:var(--rt-a)!important
+}
+html[data-refract-track] [data-refract-hero="modern"] [role="slider"][aria-valuemax] > [role="presentation"]{background-color:var(--rt-readable)!important}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__waveform{--special-color:var(--rt-a);--font-special-color:var(--rt-a)}
+html[data-refract-track] [data-refract-hero] .soundTitle__playButtonHero{background-color:#202827!important;border-color:var(--rt-edge)!important;color:var(--rt-readable)!important}
+html[data-refract-track] [data-refract-hero="modern"] :is(button,a)[aria-label]:is([aria-label^="Play" i],[aria-label^="Pause" i]){
+ color:var(--rt-readable)!important;
+}
+html[data-refract-track] [data-refract-track-page] :is(.listenEngagement__footer,.listenDetails,.listenInfo,[aria-label="Track artist" i],[aria-label="Track statistics" i]){
+ border:0!important;border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff18;background:linear-gradient(145deg,#1b2223c4,#1b222375)!important;
+ padding:12px 14px;box-sizing:border-box
+}
+html[data-refract-track] [data-refract-track-page] :is(.listenEngagement__stats,.listenDetails__partialInfo){color:#c5cecb!important}
+html[data-refract-track] [data-refract-track-page] :is(.listenEngagement__actions,[data-refract-hero="modern"]){
+ --refract-action-bg:#263031d5;
+}
+html[data-refract-track] [data-refract-track-page] .listenEngagement__actions :is(.sc-button-like,.sc-button-repost,.sc-button-share,.sc-button-addtoset,.sc-button-more),
+html[data-refract-track] [data-refract-hero="modern"] :is(button,a)[aria-label]:is([aria-label^="Like" i],[aria-label^="Unlike" i],[aria-label^="Repost" i],[aria-label^="Share" i],[aria-label^="Add to playlist" i],[aria-label^="More" i]){
+ border-color:#ffffff29!important;border-radius:9px!important;background-color:var(--refract-action-bg,#263031d5)!important;color:#eaf0ed!important
+}
+html[data-refract-track] [data-refract-track-page] .listenEngagement__actions :is(.sc-button-like,.sc-button-repost,.sc-button-share,.sc-button-addtoset,.sc-button-more):is(:hover,:focus-visible,.sc-button-selected),
+html[data-refract-track] [data-refract-hero="modern"] :is(button,a)[aria-label]:is([aria-label^="Like" i],[aria-label^="Unlike" i],[aria-label^="Repost" i],[aria-label^="Share" i],[aria-label^="Add to playlist" i],[aria-label^="More" i]):is(:hover,:focus-visible,[aria-pressed=true]){
+ color:var(--rt-readable)!important;border-color:var(--rt-readable)!important
+}
+html[data-refract-track] [data-refract-track-page] :is(.commentForm,.commentForm__wrapper,.listenEngagement__commentForm){border:0!important;background:transparent!important}
+html[data-refract-track] [data-refract-track-page] :is(.commentForm__input,textarea[aria-label*="comment" i],input[aria-label*="comment" i]){
+ border-radius:9px!important;background:#101719ab!important;color:#f2f6f3!important
+}
+html[data-refract-track] [data-refract-track-page] :is(.commentForm__input,textarea[aria-label*="comment" i],input[aria-label*="comment" i]):focus-visible{
+ outline:1px solid var(--rt-readable);outline-offset:1px
+}
+html[data-refract-track] [data-refract-track-page] :is(.commentList__item,.commentItem,[aria-label="Comments (preview)"] > li){border-top:0!important;border-bottom:1px solid #ffffff16!important;padding-block:7px!important}
+html[data-refract-track] [data-refract-track-page] :is(.commentItem__timestamp,.commentItem__createdAt){color:#b9c5c3!important}
+@media(max-width:730px){
+ html[data-refract-track] [data-refract-hero="classic"]{--rt-art:clamp(114px,27vw,166px);--rt-gap:12px;height:303px}
+ html[data-refract-track] [data-refract-hero="classic"] .fullHero__info{top:auto;bottom:124px}
+}
+html[data-refract-track-embedded],html[data-refract-track-embedded] body{background:transparent!important}
+html[data-refract-track]:not([data-refract-track-lite]) [data-refract-hero="classic"] .fullHero__waveform .waveform__scene{
+ filter:hue-rotate(var(--refract-wave-hue,0deg))
+}
+html[data-refract-track] [data-refract-hero="modern"] > :is(.MuiStack-root,.MuiGrid-root){
+ box-sizing:border-box;column-gap:clamp(14px,2.1vw,29px)!important
+}
+html[data-refract-track] [data-refract-hero="modern"] .MuiInputBase-root:has(input[aria-label*="comment" i],textarea[aria-label*="comment" i]){
+ border-radius:10px!important;background:#151d1ed4!important
+}
+
+
+/* The legacy artwork gradient is a separate positioned layer, not the hero background. */
+html[data-refract-track] [data-refract-hero="classic"] :is(.fullHero__gradient,.fullHero__background){
+ background:transparent!important;box-shadow:none!important;
+}
+html[data-refract-track] [data-refract-hero="classic"] .fullHero__foreground{
+ background-color:transparent!important;
+}
+html[data-refract-track] [data-rf-track-title]{
+ font-size:clamp(25px,3.5vw,46px)!important;line-height:1.12!important;
+ font-weight:740!important;letter-spacing:-.045em;color:#f5f7f4!important;
+}
+html[data-refract-track] [data-rf-track-layout]{box-sizing:border-box;min-width:0}
+html[data-refract-track] [data-refract-hero="modern"] :is([aria-label="Artwork" i],img[alt*="artwork" i]){
+ border-radius:14px;
+}
+html[data-refract-track] [data-refract-track-page] :is(.listenInfo,.listenDetails) :is(.sc-ministats,.soundTitle__username){
+ color:#c3cecb;
+}
+
+/* Legacy track Play is an anchor inside .soundTitle__playButton, not the wrapper. */
+html[data-refract-track] [data-refract-hero="classic"] .soundTitle__playButton > :is(.sc-button-play,.sc-button-pause,.playButton){
+ background-color:#202827!important;color:var(--rt-readable)!important;border-color:var(--rt-edge)!important;
+}
+
+/* Scope the transparent canvas to a confirmed modern track and its host.
+   Do not change the hero, waveform, artwork, controls, dimensions or opacity. */
+html[data-rf-track-modern],
+html[data-rf-track-modern] body,
+html[data-refract-track] [data-rf-track-view-shell]{
+ background:transparent!important;
+}
+html[data-refract-track] [data-rf-track-surface]{
+ background:rgba(18,20,21,.43)!important;
+}
+html[data-immortal][data-refract-track] #app :is(#content,.l-container.l-content)[data-rf-track-surface="classic"]{
+ background-color:rgba(18,20,21,.43)!important;
+}
+html[data-rf-track-modern] [data-rf-track-surface="modern"] > :is(div,section,article):not([data-refract-hero],[role="dialog"],[role="menu"]):has([data-refract-hero]){
+ background-color:transparent!important;
+}
+
+/* Webi has its own scrollport. Native body grid normally sizes row 1 from
+   #app, but Refract's 42px reserve on both old content wrappers inflates it.
+   Pin the host row to the real header; don't touch the iframe scrollport. */
+html[data-rf-track-webi-host] body:has(> .webiIframeV2Layout:not(.fullScreen):not(.sc-hidden)){
+ grid-template-rows:var(--header-height,46px) minmax(0,1fr)!important;
+}
+html[data-rf-track-webi-host] body.m-hideHeader:has(> .webiIframeV2Layout:not(.fullScreen):not(.sc-hidden)){
+ grid-template-rows:0 minmax(0,1fr)!important;
+}
+html[data-rf-track-webi-host] body > #app{min-block-size:0}
+html[data-immortal][data-rf-track-webi-host] body > #app :is(#content,.l-container.l-content){
+ padding-block-end:0;
+}

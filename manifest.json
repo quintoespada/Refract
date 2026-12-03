@@ -1,0 +1,102 @@
+{
+  "manifest_version": 3,
+  "name": "Refract",
+  "version": "1.3.6",
+  "description": "Refract: оформление SoundCloud, музыкальная главная и персональные обои.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Refract",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://soundcloud.com/*",
+        "https://www.soundcloud.com/*"
+      ],
+      "js": [
+        "core.js",
+        "ui.js",
+        "content.js",
+        "home-prefs.js",
+        "home.js"
+      ],
+      "css": [
+        "theme.css",
+        "cards.css",
+        "home.css",
+        "refract-chrome.css",
+        "refract-library.css",
+        "refract-artist.css"
+      ],
+      "run_at": "document_idle",
+      "exclude_matches": [
+        "https://soundcloud.com/n/embeds/home-sdui*",
+        "https://www.soundcloud.com/n/embeds/home-sdui*"
+      ]
+    },
+    {
+      "matches": [
+        "https://soundcloud.com/n/embeds/home-sdui*",
+        "https://www.soundcloud.com/n/embeds/home-sdui*"
+      ],
+      "all_frames": true,
+      "js": [
+        "core.js",
+        "likes.js",
+        "home-prefs.js",
+        "home-frame.js",
+        "refract-overlays.js"
+      ],
+      "css": [
+        "likes.css",
+        "home-frame.css",
+        "refract-overlays.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://soundcloud.com/*",
+        "https://www.soundcloud.com/*"
+      ],
+      "exclude_matches": [
+        "https://soundcloud.com/n/embeds/home-sdui*",
+        "https://www.soundcloud.com/n/embeds/home-sdui*"
+      ],
+      "all_frames": true,
+      "js": [
+        "refract-track.js",
+        "refract-overlays.js"
+      ],
+      "css": [
+        "refract-track.css",
+        "refract-overlays.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui.css"
+      ],
+      "matches": [
+        "https://soundcloud.com/*",
+        "https://www.soundcloud.com/*"
+      ]
+    }
+  ]
+}

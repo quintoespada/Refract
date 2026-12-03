@@ -1,0 +1,153 @@
+
+/* Immortal 1.1: site-only styling. Settings remain isolated in their own shadow root.
+   Player geometry targets named native controls, never the player’s arbitrary children. */
+html[data-immortal]{
+ --si-ink:#f3f4f3;--si-sub:#c7ccca;--si-edge:#ffffff24;--si-solid:#191d1e;
+ --si-accent:#b9ff70;--si-link:color-mix(in srgb,var(--si-accent) 60%,#eef1ec);
+ --si-surface:#191d1ee0;--si-card:#202426e8;--si-card-hover:#2a3033f5;
+ --si-tint:color-mix(in srgb,var(--si-accent) 16%,#1a1e1f);
+ --si-rim:color-mix(in srgb,var(--si-accent) 40%,#353b3c);
+ color-scheme:dark;background:#0e1011!important;color:var(--si-ink)
+}
+html[data-immortal] body{isolation:isolate;background:transparent!important}
+#si-immortal-bg{display:none;pointer-events:none}
+html[data-immortal] #si-immortal-bg{display:block;position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 80% 0%,#22292c,#0e1011 72%)}
+html[data-immortal] #si-immortal-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d101180,#0d1011cc),rgba(0,0,0,var(--si-shade,.55));pointer-events:none}
+#si-immortal-ui{position:fixed;inset:0;z-index:660;pointer-events:none}
+
+/* Native layout and native design tokens; no wildcard rules on links/buttons/inputs. */
+html[data-immortal] #app :is(#content,.l-content,.l-main,.l-sidebar,.l-studio,.l-front,.l-main-content,.collectionSection,.discoverModule,.profileHeaderInfo,.soundTitle,.listenEngagement,.commentForm,.systemPlaylistDetails),
+html[data-immortal] #app :is(.l-container:not(.playControls__wrapper)) {background-color:transparent!important;border-color:var(--si-edge)}
+html[data-immortal] #app {background-color:transparent!important}
+html[data-immortal] #app :is(#content,.l-content){padding-bottom:42px}
+html[data-immortal] #app :is(#content,.l-content,.header,.playControls,.l-product-banners,.dropdownContent,.modal__content,.theme-light,.theme-dark){
+ --surface-color:#191d1e;--surface-rgb:25,29,30;--primary-color:#f3f4f3;--primary-rgb:243,244,243;
+ --secondary-color:#c7ccca;--secondary-rgb:199,204,202;--highlight-color:#2a3032;--highlight-rgb:42,48,50;
+ --background-surface-color:#191d1e;--background-highlight-color:#292e30;--font-primary-color:#f3f4f3;
+ --font-secondary-color:#c7ccca;--link-color:var(--si-link);--font-link-color:var(--si-link);--imageBorder-color:#ffffff24;
+ --special-color:var(--si-link);--special-rgb:var(--si-accent-rgb,185,255,112);--font-special-color:var(--si-link);
+ --button-special-background-color:var(--si-accent);--button-special-font-color:var(--si-accent-ink);
+ --button-secondary-background-color:#303537;--button-secondary-font-color:#f3f4f3;--button-secondary-selected-font-color:var(--si-link);
+}
+html[data-immortal] #app :is(.sc-type-h1,.sc-type-h2,.sc-type-h3,.soundTitle__title,.soundTitle__title a,.soundTitle__username,.soundTitle__username a,.trackItem__trackTitle,.trackItem__trackTitle a,.compactTrackListItem__trackTitle,.playableTile__heading,.playableTile__heading a,.listenDetails__username,.sidebarHeader__title,.visualSound__title,.commentItem__body,.commentItem__username){color:var(--si-ink)!important}
+html[data-immortal] #app :is(.soundTitle__additional,.soundTitle__secondary,.soundTitle__secondary a,.trackItem__username,.trackItem__username a,.compactTrackListItem__user,.playableTile__usernameHeading,.playableTile__usernameHeading a){color:var(--si-sub)!important}
+html[data-immortal] #app :is(.sc-type-h1,.sc-type-h2,.soundTitle__title){letter-spacing:-.032em;font-weight:650}
+
+html[data-immortal] #app :is(.header,.header__inner,.header__navMenu,.header__userNav){background-color:#151819f2!important;border-color:var(--si-edge)!important;color:var(--si-ink)}
+html[data-immortal] #app .header{box-shadow:0 7px 24px #0004}
+html[data-immortal] #app :is(.header__navMenuItem,.header__navMenu a.header__link){color:var(--si-sub)!important;font-weight:650}
+html[data-immortal] #app :is(.header__navMenuItem,.header__navMenu a.header__link):is(:hover,.selected,[aria-current=page],[aria-selected=true]){color:var(--si-link)!important;background:#ffffff0d!important}
+html[data-immortal] #app :is(.headerSearch__input,.commentForm__input){background:#262b2ce8!important;color:var(--si-ink)!important;border:1px solid var(--si-edge)!important;border-radius:8px}
+
+/* Global shells and pre-existing player surfaces only. Page cards live in their route sheets. */
+html[data-immortal] #app .playbackSoundBadge__avatar :is(img,.sc-artwork){border-radius:8px}
+html[data-immortal] #app :is(.dropdownContent,.moreActions,.queue,.modal__content,.searchTitle){color:var(--si-ink);background-color:#202425;border-color:var(--si-edge)}
+
+/* Use exact native promotional classes; do not recolor artist images, SVG logos, or injected buttons. */
+html[data-immortal] #app :is(.l-product-banners .banner,.l-product-banners .banner__contentContainer,.confirmEmailBanner,.scheduleBanner,.newUploadBanner,.nextProReferralBanner,.nigeriaCreatorBanner,.spotlightUpsellBanner,.spotlightUpsellBanner__background,.goUpsell,.proUpsell,.g-upsell-container){
+ background:linear-gradient(110deg,var(--si-tint),#1a1e1f)!important;color:var(--si-ink)!important;border-color:var(--si-rim)!important;border-radius:11px;
+}
+html[data-immortal] #app :is(.go99centSalePromotionBanner__link,.nextProAnnualPromotionBanner__link,.nextProGiftShirtBanner__link,.nextProReferralBanner__link,.lapsedSubscriptionBanner__link,.studentSalePromotionBanner__link,.nigeriaCreatorBanner__link,.header__creatorUpsell,.header__fanUpsell){color:var(--si-link)!important}
+html[data-immortal] #app :is(.goUpsell__button,.proUpsell__button,.spotlightUpsellBanner__button,.quotaMeter__upsellButton){
+ background-color:var(--si-accent)!important;border-color:transparent!important;color:var(--si-accent-ink,#151815)!important;
+}
+
+/* Player. No reparenting, click interception or restyling third-party sibling buttons. */
+html[data-immortal] #app .playControls{
+ --si-player-size:32px;--si-player-main:38px;--si-player-gap:7px;--si-player-gutter:22px;
+ height:64px;color:var(--si-ink)
+}
+html[data-immortal] #app .playControls__inner{height:63px;max-width:none;padding:0;background:transparent!important;border-color:transparent!important}
+html[data-immortal] #app .playControls__wrapper{width:min(1190px,100%);max-width:1190px;padding-inline:var(--si-player-gutter);box-sizing:border-box}
+html[data-immortal] #app .playControls__bg{
+ height:58px;left:12px;right:12px;bottom:4px;width:auto;margin-inline:auto;border:1px solid #ffffff30!important;border-radius:15px;
+ background:#171a1cee!important;box-shadow:0 9px 30px #0009
+}
+html[data-immortal] #app .playControls__elements{height:100%;align-items:center}
+html[data-immortal] #app .playControls__elements > :is(.playControls__prev,.playControls__play,.playControls__next,.playControls__shuffle,.playControls__repeat,.playControls__castControl,.playControls__quality,.playControls__volume){
+ margin-inline:0 var(--si-player-gap)!important;flex:0 0 auto;align-self:center
+}
+html[data-immortal] #app .playControls__elements > .playControls__timeline{margin-inline:4px 12px!important;flex:1 1 auto;min-width:58px}
+html[data-immortal] #app .playControls__elements > .playControls__soundBadge{margin-inline:3px 0!important;min-width:0;width:clamp(154px,28vw,328px);flex:0 1 auto}
+html[data-immortal] #app .playControls__elements > :is(.playControls__shuffle,.playControls__repeat){padding:0;border:0;background:none;line-height:0}
+html[data-immortal] #app .playControls__volume .volume__iconWrapper{display:grid;place-items:center}
+html[data-immortal] #app .playControls__volume .volume__sliderWrapper{left:50%;bottom:calc(var(--si-player-size) + 14px);transform:translateX(-50%)}
+html[data-immortal] #app .playControls__volume .volume:not(.expanded) .volume__sliderWrapper{pointer-events:none}
+html[data-immortal] #app .playbackSoundBadge__actions{align-items:center}
+html[data-immortal] #app .playbackSoundBadge__titleContextContainer{min-width:0;margin-inline-end:8px!important}
+html[data-immortal] #app .playbackSoundBadge__avatar{margin-inline-end:8px!important}
+html[data-immortal] #app .playControls :is(
+ .playControls__elements > .playControls__prev,
+ .playControls__elements > .playControls__play,
+ .playControls__elements > .playControls__next,
+ .playControls__shuffle > :is(.sc-button,.shuffleControl),
+ .playControls__repeat > :is(.sc-button,.repeatControl),
+ .volume__button.volume__speakerIcon,
+ .playbackSoundBadge__actions > .sc-button-like,
+ .playbackSoundBadge__actions > .sc-button-follow,
+ .playbackSoundBadge__actions > .playbackSoundBadge__showQueue
+):not([hidden],.g-hidden,.sc-hidden){
+ display:inline-grid;place-items:center;vertical-align:middle;box-sizing:border-box;
+ width:var(--si-player-size);height:var(--si-player-size);min-width:0;line-height:1;padding:0!important;
+ border:1px solid #ffffff24!important;border-radius:8px;background-color:#303537!important;color:var(--si-ink)!important
+}
+html[data-immortal] #app .playControls :is(.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl),.volume__button.volume__speakerIcon){margin:0!important}
+html[data-immortal] #app .playControls .playbackSoundBadge__actions > :is(.sc-button-like,.sc-button-follow,.playbackSoundBadge__showQueue){margin:0 0 0 var(--si-player-gap)!important}
+html[data-immortal] #app .playControls .playControls__elements > .playControls__play:not([hidden],.g-hidden,.sc-hidden){width:var(--si-player-main);height:var(--si-player-main);border-radius:10px;background-color:var(--si-accent)!important;color:var(--si-accent-ink,#151815)!important}
+html[data-immortal] #app .playControls :is(.volume__button.volume__speakerIcon,.playbackSoundBadge__showQueue) svg{width:18px;height:18px;display:block;flex:none;margin:auto}
+html[data-immortal] #app .playControls :is(.playControls__prev,.playControls__next,.playControls__play,.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl),.volume__button,.playbackSoundBadge__showQueue):hover{filter:brightness(1.16)}
+html[data-immortal] #app .playControls :is(.playControls__prev,.playControls__next,.playControls__play,.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl),.volume__button,.playbackSoundBadge__showQueue):focus-visible{outline:2px solid var(--si-link);outline-offset:2px}
+html[data-immortal] #app .playControls :is(.playbackSoundBadge__title,.playbackSoundBadge__title a,.playbackTitle__title a,.playbackTimeline__timePassed){color:var(--si-ink)!important}
+html[data-immortal] #app .playControls :is(.playbackSoundBadge__lightLink,.playbackTitle__username,.playbackTimeline__duration){color:var(--si-sub)!important}
+html[data-immortal] #app .playControls :is(.playbackTimeline__progressBar,.playbackTimeline__progressHandle,.volume__sliderProgress,.volume__sliderHandle){background-color:var(--si-accent)!important;border-color:var(--si-accent)!important}
+html[data-immortal] #app .playControls :is(.playbackTimeline__progressBackground,.volume__sliderBackground){background:#ffffff38!important}
+@media(min-width:760px){html[data-immortal]:not([data-immortal-lite]) #app .playControls__bg{backdrop-filter:blur(7px);background:#171a1cbd!important}}
+@media(max-width:759px){
+ html[data-immortal] #app .playControls{--si-player-size:27px;--si-player-main:32px;--si-player-gap:4px;--si-player-gutter:8px}
+ html[data-immortal] #app .playControls__bg{left:0;right:0;bottom:0;height:63px;border-radius:11px 11px 0 0}
+ html[data-immortal] #app .playControls__elements > .playControls__timeline{min-width:30px;margin-inline:2px 4px!important}
+ html[data-immortal] #app .playControls__elements > .playControls__soundBadge{width:clamp(100px,31vw,200px)}
+}
+html[data-immortal][data-immortal-lite] #app :is(.sound,.soundBadge,.trackItem,.compactTrackListItem,.playableTile,.libraryPlaylistTile){transition:none!important}
+@media(prefers-reduced-motion:reduce){html[data-immortal] #app :is(.sound,.soundBadge,.trackItem,.compactTrackListItem,.playableTile,.libraryPlaylistTile){transition:none!important}}
+
+
+html[data-immortal] #app .playControls :is(.volume__button.volume__speakerIcon,.playbackSoundBadge__showQueue) > :is(div,span):not(.sc-visuallyhidden):has(> svg){display:grid;place-items:center;width:100%;height:100%}
+html[data-immortal] #app .playControls :is(.shuffleControl.m-shuffling,.repeatControl.m-all,.repeatControl.m-one,.playbackSoundBadge.m-queueVisible .playbackSoundBadge__showQueue){border-color:var(--si-rim)!important;color:var(--si-link)!important}
+
+/* Do not resize in-flow native glyph wrappers: the classic/React players use different boxes.
+   Render one visual layer anchored to the dimensions of the actual clickable element. */
+html[data-immortal] #app .playControls :is(.playControls__elements > :is(.playControls__prev,.playControls__next),.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl)){position:relative;background-image:none!important;--si-glyph-size:18px}
+html[data-immortal] #app .playControls :is(.playControls__elements > :is(.playControls__prev,.playControls__next),.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl))::before{content:none!important}
+html[data-immortal] #app .playControls :is(.playControls__elements > :is(.playControls__prev,.playControls__next),.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl)) :is(svg,img,div:has(> svg),span:has(> svg)){visibility:hidden!important}
+html[data-immortal] #app .playControls :is(.playControls__elements > :is(.playControls__prev,.playControls__next),.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl))::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;
+ opacity:1!important;animation:none!important;box-shadow:none!important;background:currentColor!important;mask:var(--si-glyph) center / var(--si-glyph-size) no-repeat;pointer-events:none}
+html[data-immortal] #app .playControls .playControls__elements > .playControls__prev{--si-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%205v14M18%205%208%2012l10%207Z%22%2F%3E%3C%2Fsvg%3E")}
+html[data-immortal] #app .playControls .playControls__elements > .playControls__next{--si-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%205v14M6%205l10%207-10%207Z%22%2F%3E%3C%2Fsvg%3E")}
+html[data-immortal] #app .playControls .playControls__shuffle > :is(.sc-button,.shuffleControl){--si-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h3c4%200%206%2012%2011%2012h4M17%2014l4%204-4%204M3%2018h3c4%200%206-12%2011-12h4M17%202l4%204-4%204%22%2F%3E%3C%2Fsvg%3E")}
+html[data-immortal] #app .playControls .playControls__repeat > :is(.sc-button,.repeatControl){--si-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207H7a4%204%200%200%200-4%204v1m13-9%204%204-4%204M4%2017h13a4%204%200%200%200%204-4v-1m-13%201-4%204%204%204%22%2F%3E%3C%2Fsvg%3E")}
+html[data-immortal] #app .playControls .playControls__repeat > :is(.sc-button,.repeatControl).m-one{--si-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207H7a4%204%200%200%200-4%204v1m13-9%204%204-4%204M4%2017h13a4%204%200%200%200%204-4v-1m-13%201-4%204%204%204m7-9%201-1v4%22%2F%3E%3C%2Fsvg%3E")}
+html[data-immortal] #app .playControls :is(.playControls__shuffle > :is(.sc-button,.shuffleControl):is(.m-shuffling,[aria-pressed="true"]),.playControls__repeat > :is(.sc-button,.repeatControl):is(.m-one,.m-all,[aria-pressed="true"])){color:var(--si-link)!important;border-color:var(--si-rim)!important}
+html[data-immortal] #app .playControls :is(.playControls__elements > :is(.playControls__prev,.playControls__play,.playControls__next),.playControls__shuffle > :is(.sc-button,.shuffleControl),.playControls__repeat > :is(.sc-button,.repeatControl)):is(:disabled,[aria-disabled="true"],.sc-button-disabled,.sc-button-blocked,.disabled){opacity:.46;filter:none}
+
+/* Play/Pause uses the native changing glyph; retain its own button dimensions and accent. */
+
+/* Keep SoundCloud's changing SVG, not a copy of either playback state.
+   The native viewBoxes differ: the 24-unit Pause path is taller than the
+   16-unit Play path. Use compact icon boxes, centered independently. */
+html[data-immortal] #app .playControls .playControls__elements > .playControls__play:has(svg[viewBox]){
+ position:relative;
+}
+html[data-immortal] #app .playControls .playControls__elements > .playControls__play :is(div,span) > svg[viewBox]{
+ position:absolute;
+ inset:0;
+ margin:auto;
+ width:16px!important;
+ height:16px!important;
+ pointer-events:none;
+}
+html[data-immortal] #app .playControls .playControls__elements > .playControls__play :is(div,span) > svg[viewBox="0 0 24 24"]{
+ width:14px!important;
+ height:14px!important;
+}

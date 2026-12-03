@@ -1,0 +1,27 @@
+/* Home card treatments only. SoundCloud owns the button box and every glyph. */
+html[data-si13-home][data-immortal] [data-si13-shell] .playableTile__playButton:not(:is(button,a)){
+ background-color:transparent!important;
+}
+html[data-si13-home][data-immortal] [data-si13-shell] .playableTile :is(
+ .playableTile__playButton:is(button,a),
+ .playableTile__playButton > :is(.sc-button-play,.sc-button-pause,.playButton)
+){
+ --button-special-background-color:var(--si-accent);
+ --button-special-font-color:var(--si-accent-ink);
+ background-color:#151a1be6!important;
+ border-color:#ffffff40!important;
+ color:var(--si-link,var(--si-accent,#b9ff70))!important;
+ box-shadow:0 3px 10px #0006;
+}
+html[data-si13-home][data-immortal] [data-si13-shell] .playableTile__playButton :is(.sc-button-play,.sc-button-pause,.playButton):is(:hover,:focus-visible){
+ background-color:#202626fa!important;border-color:var(--si-link,#dfe7de)!important;
+}
+html[data-si13-home][data-immortal] [data-si13-shell] .playableTile__imageOverlay{background-color:#10141530}
+html[data-si13-home][data-immortal] [data-si13-shell] .playableTile__actionWrapper >
+ :is(.playableTile__actionButton,.sc-button-like,.sc-button-follow,.sc-button-repost,.sc-button-more):not([hidden],.g-hidden,.sc-hidden){
+ border-radius:7px;background-color:#171c1edb;color:#f5f7f6;
+}
+html[data-si13-home][data-immortal] [data-si13-shell] .playableTile__actionWrapper >
+ :is(.playableTile__actionButton,.sc-button-like,.sc-button-follow,.sc-button-repost,.sc-button-more):is(:hover,:focus-visible,.sc-button-selected,[aria-pressed=true]){
+ background-color:#293231;color:var(--si-link,#f5f7f6);
+}

@@ -1,0 +1,16 @@
+/* Native artist roots, never a global .sound or button selector. */
+html[data-immortal] #app :is(.l-user-hero,.profileHeader) .profileHeaderInfo__content{
+ background-color:var(--si-surface)!important;border-radius:12px;box-shadow:inset 0 0 0 1px var(--si-edge);padding:7px 10px;
+}
+html[data-immortal] #app :is(.l-user-main,.userMain) :is(.soundList__item,.lazyLoadingList__item) .sound{
+ border-radius:12px;background-color:var(--si-card);box-shadow:inset 0 0 0 1px var(--si-edge);padding:10px;
+}
+html[data-immortal] #app :is(.l-user-main,.userMain) :is(.soundList__item,.lazyLoadingList__item) .sound:is(:hover,:focus-within){
+ background-color:var(--si-card-hover);
+}
+
+/* Round the profile cover, not its sibling avatar, text or controls. */
+html[data-immortal] #app #content .l-user-hero > .profileHeader > .profileHeaderBackground{
+ border-radius:16px!important;
+ overflow:clip;
+}

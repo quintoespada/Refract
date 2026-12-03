@@ -1,0 +1,37 @@
+/* Native SoundCloud chrome. Position, handlers and icon dimensions stay with the site. */
+html[data-immortal] #app .header{
+ background:#161d20df!important;border-bottom:1px solid #ffffff18!important;box-shadow:0 5px 20px #0003
+}
+html[data-immortal] #app .header :is(.header__inner,.header__navMenu,.header__userNav){
+ background:transparent!important
+}
+html[data-immortal]:not([data-immortal-lite]) #app .header{
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:#161d20b8!important
+}
+html[data-immortal] #app .header :is(.header__userNavItem,.header__moreButton,.header__link):is(:hover,:focus-visible,.selected){
+ background-color:#ffffff0e!important;border-radius:8px
+}
+html[data-immortal] #app .headerSearch__input{background:#21292cba!important}
+html[data-immortal] #app :is(.headerMenu,.headerMessages,.latestActivities,.notificationsMenu,.messagesMenu,.header__activitiesPopup,.header__messagesPopup,.dropdownContent:has(.activitiesList,.notificationBadge,.messagesPreview,.messagePreview,.headerMessages__viewAll,.latestActivities__viewAll)):not(.playControls *){
+ background:#182023f5!important;color:#eff4f1!important;
+ box-sizing:border-box;padding:7px!important;border:1px solid #ffffff22!important;border-radius:14px!important;
+ box-shadow:0 14px 35px #0007!important
+}
+html[data-immortal]:not([data-immortal-lite]) #app :is(.headerMenu,.headerMessages,.latestActivities,.notificationsMenu,.messagesMenu,.header__activitiesPopup,.header__messagesPopup,.dropdownContent:has(.activitiesList,.notificationBadge,.messagesPreview,.messagePreview,.headerMessages__viewAll,.latestActivities__viewAll)):not(.playControls *){
+ background:#182023e0!important;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+ animation:ref-native-menu-in 135ms ease-out both;
+}
+html[data-immortal] :is(.headerMenu,.headerMessages,.latestActivities,.notificationsMenu,.messagesMenu,.header__activitiesPopup,.header__messagesPopup) :is(.headerMenu__link,.profileMenu__item,.moreMenu__link,.notificationsMenu__listItem,.messagesMenu__item){
+ border-radius:8px!important;color:#edf2ee!important;border-color:transparent!important
+}
+html[data-immortal] :is(.headerMenu,.headerMessages,.latestActivities,.notificationsMenu,.messagesMenu,.header__activitiesPopup,.header__messagesPopup) :is(.headerMenu__link,.profileMenu__item,.moreMenu__link,.notificationsMenu__listItem,.messagesMenu__item):is(:hover,:focus-visible){
+ color:var(--si-link,#eaf0ec)!important;background:#ffffff13!important
+}
+html[data-immortal] .modal__content:not(.playControls *){
+ background:#1b2325fa!important;color:#edf2ee!important;border:1px solid #ffffff26!important;border-radius:14px!important;
+ box-shadow:0 18px 55px #0008!important
+}
+@keyframes ref-native-menu-in{from{opacity:.67}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html[data-immortal] #app :is(.headerMenu,.headerMessages,.latestActivities,.notificationsMenu,.messagesMenu,.header__activitiesPopup,.header__messagesPopup,.dropdownContent:has(.activitiesList,.notificationBadge,.messagesPreview,.messagePreview,.headerMessages__viewAll,.latestActivities__viewAll)):not(.playControls *){animation:none!important}
+}

@@ -1,0 +1,56 @@
+/* Overlay surfaces only; native entries, icons, and handlers remain in place. */
+html[data-rf-overlays] [data-rf-context]{
+ --rf-menu-surface:#192023ec;
+ box-sizing:border-box!important;
+ min-width:0!important;
+ max-width:calc(100vw - 16px)!important;
+ max-height:var(--rf-menu-max-height,calc(100dvh - 16px))!important;
+ overflow:auto!important;
+ overscroll-behavior:contain;
+ background:var(--rf-menu-surface)!important;
+ color:#eef3f1!important;
+ padding:8px!important;
+ border:0!important;
+ border-radius:14px!important;
+ box-shadow:0 15px 36px #0008,inset 0 0 0 1px #ffffff26!important;
+ translate:var(--rf-menu-x,0px) var(--rf-menu-y,0px);
+ animation:rf-context-fade 135ms ease-out both;
+}
+html[data-rf-overlays]:not([data-rf-overlays-lite]) [data-rf-context]{
+ --rf-menu-surface:#192023d9;
+ backdrop-filter:blur(7px);
+}
+html[data-rf-overlays] [data-rf-context] :is(.moreActions__group,[role="menu"]){border-color:transparent!important}
+html[data-rf-overlays] [data-rf-context] :is(.moreActions__button,.moreActions__link,[role="menuitem"]){
+ border-radius:8px!important;
+ color:#eef3f1!important;
+}
+html[data-rf-overlays] [data-rf-context] :is(.moreActions__button,.moreActions__link,[role="menuitem"]):is(:hover,:focus-visible){
+ background-color:color-mix(in srgb,var(--si-accent,var(--rf-overlay-accent,#b9ff70)) 17%,#202729)!important;
+}
+@keyframes rf-context-fade{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-rf-overlays] [data-rf-context]{animation:none!important}}
+
+/* SoundCloud's own tooltip still handles hover, focus, timing and accessible text.
+   Only its visual twin in the player escapes the control's stacking context. */
+html[data-rf-overlays] :is(.tooltip[role="tooltip"],.MuiTooltip-tooltip){
+ --rf-tip-bg:rgba(23,29,32,.95);
+ background:var(--rf-tip-bg)!important;color:#f4f6f5!important;border:0!important;
+ border-radius:8px!important;box-shadow:0 5px 16px #0005;
+}
+html[data-rf-overlays] .tooltip[role="tooltip"] .tooltip__arrow{border-bottom-color:var(--rf-tip-bg)}
+html[data-rf-overlays] .MuiTooltip-tooltip .MuiTooltip-arrow{color:var(--rf-tip-bg)}
+html[data-rf-overlays] [data-rf-tip-source]{opacity:0!important;pointer-events:none!important}
+html[data-rf-overlays] > #rf-player-tip{
+ position:fixed;box-sizing:border-box;z-index:2147483000;pointer-events:none;
+ width:max-content;max-width:calc(100vw - 16px);padding:5px 9px;border-radius:8px;
+ color:#f4f6f5;background:#171d20f2;box-shadow:0 6px 18px #0007;
+ font:500 12px/1.35 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;
+}
+html[data-rf-overlays] > #rf-player-tip[hidden]{display:none!important}
+
+/* Only a card that actually contains an open native menu releases clipping. */
+html[data-rf-overlays] [data-rf-open-menu-card],
+html[data-rf-overlays] [data-rf-open-menu-card] :is(.playableTile__image,.playableTile__imageOverlay,.playableTile__actionWrapper):has([data-rf-context]){
+ overflow:visible!important;
+}
